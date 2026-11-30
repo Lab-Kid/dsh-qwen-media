@@ -50,8 +50,9 @@ node scripts/video.mjs --task <task_id>    # 断点续查/补下载（24h）
 
 ## 安装方式
 
-- **通过插件市场 / `dsh plugin add`**（本包声明了 `dsh.bundle`）：无需克隆，安装后技能自动出现在会话目录。
-- **克隆到用户技能目录**：`git clone https://github.com/sh-lsy/dsh-qwen-media.git ~/.dsh/skills/dsh-qwen-media`。这种方式在没有 `dsh.bundle` 支持的环境里同样可用。
+- **作为插件安装（推荐）**：`dsh plugin --profile web add dsh-qwen-media`（Desktop 用 设置 → 插件）。本包声明了 `dsh.bundle`，安装后技能自动出现在会话目录；装完重启一次 Harness。
+- **只当技能用（免重启）**：`git clone https://github.com/sh-lsy/dsh-qwen-media.git ~/.dsh/skills/dsh-qwen-media`。技能目录受监视，下一步即生效。
+- 两种方式可共存：同名技能按优先级取用户根 clone，插件那份作为兜底。
 
 两种方式同名，技能注册表按优先级选择其一，不会冲突。
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-qwen-media",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Token Plan image and video generation skill for DeepSeek Harness",
   "type": "module",
   "exports": {

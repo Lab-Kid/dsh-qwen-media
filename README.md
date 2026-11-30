@@ -11,7 +11,17 @@ DeepSeek Harness 用户级技能：在**任何项目**的会话中主动调用�
 - 阿里云百炼 Token Plan 订阅（个人版 Lite/Essential/Standard/Pro 均可；模型清单见 `references/models.md`）
 - 零 npm 依赖
 
-## 安装（其他电脑同此）
+## 安装
+
+**方式一：作为插件安装（推荐，走 npm / 插件市场）**
+
+```bash
+dsh plugin --profile web add dsh-qwen-media
+```
+
+把 `web` 换成你的 profile 名；DSH Desktop 请在应用内 **设置 → 插件** 安装。装完**重启一次 DeepSeek Harness**（Host 需要加载插件行），刷新页面即可。
+
+**方式二：只当技能用（不用插件系统，免重启）**
 
 PowerShell：
 ```powershell
@@ -21,8 +31,10 @@ macOS / Linux：
 ```bash
 git clone https://github.com/sh-lsy/dsh-qwen-media.git ~/.dsh/skills/dsh-qwen-media
 ```
-无需重启：技能目录受监视，下一步即出现在会话技能目录。更新：`git -C ~/.dsh/skills/dsh-qwen-media pull`。
+技能目录受监视，下一步即出现在会话技能目录。更新：`git -C ~/.dsh/skills/dsh-qwen-media pull`。
 （放在 `~/.agents/skills/` 下同样有效。）
+
+> 两种方式可共存：同名技能按优先级取用户根 clone，插件那份作为兜底。
 
 ## 配置 Key（二选一，切勿贴进聊天）
 
@@ -96,6 +108,7 @@ Key 只存在于脚本进程内存：不打印、不写文件、不进命令行�
 
 ## Changelog
 
+- 1.2.1：安装文档补齐——把 `dsh plugin --profile <x> add dsh-qwen-media` 放到首位，区分「插件安装（需重启）」与「技能 clone（免重启）」，并说明两者可共存。
 - 1.2.0：地域自动推断（只配国际站 Key 时自动用 ap-southeast-1，`--region` 可覆盖）；付费前输入预检（参考图最小边、prompt 超长警告，零成本拦截）；SKILL 增 Node 缺失回退指引；README CLI 补全 `--dry-run/--async/--last-frame/--out/--extend`；随仓库提供 `dsh.bundle` 清单，可用 `dsh plugin add` 安装。
 - 1.1.2：文档校准——wan3.0 帧率 30fps 经 usage.fps 实测确认写入能力卡。
 - 1.1.1：修正 wan3.0 媒体组合约束——first_frame 仅可与 last_frame 组合、不可与参考图/视频/file/link 同用（脚本提前拒绝非法组合，零成本）；新增 `--last-frame`；保真改为"参考锁(--ref)"或"构图锁(--first-frame 单独)"二选一。
